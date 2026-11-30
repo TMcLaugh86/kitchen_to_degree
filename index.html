@@ -1,0 +1,1805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kitchen to Degree: Food Business Launchpad</title>
+  <style>
+    :root {
+      --bg-page: #fdf8ee;
+      --bg-card: #ffffff;
+      --bg-subtle: #f5ede0;
+      --bg-bar: #f7efe0;
+      --text-main: #1f2421;
+      --text-muted: #4a5550;
+      --accent: #1b6b52;
+      --accent-hover: #14523f;
+      --accent-soft: #e1f2ec;
+      --warm-amber: #b45309;
+      --warm-amber-bg: #fef3c7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --border: #dcd2c0;
+      --shadow: 0 4px 16px rgba(31, 36, 33, 0.07);
+      --radius: 16px;
+      --font-size-base: 18px;
+      --letter-spacing: 0.01em;
+      --word-spacing: 0.04em;
+      --line-height: 1.75;
+    }
+
+    body.theme-sage {
+      --bg-page: #edf4ee;
+      --bg-card: #fafdfb;
+      --bg-subtle: #dfece1;
+      --bg-bar: #e3efe5;
+      --border: #c5d9c8;
+    }
+
+    body.theme-blush {
+      --bg-page: #f9eef0;
+      --bg-card: #fffafb;
+      --bg-subtle: #f2dfe3;
+      --bg-bar: #f4e3e7;
+      --border: #dfc4ca;
+    }
+
+    body.theme-dark {
+      --bg-page: #16191d;
+      --bg-card: #21262c;
+      --bg-subtle: #2a3038;
+      --bg-bar: #1c2026;
+      --text-main: #eef2f6;
+      --text-muted: #b8c2cc;
+      --accent: #38b28c;
+      --accent-hover: #2d9675;
+      --accent-soft: #1d3b33;
+      --warm-amber: #f59e0b;
+      --warm-amber-bg: #3b2d14;
+      --danger: #f87171;
+      --danger-bg: #3f1d1d;
+      --border: #363e48;
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    body.wide-text {
+      --letter-spacing: 0.06em;
+      --word-spacing: 0.16em;
+      --line-height: 1.95;
+    }
+
+    body.large-text {
+      --font-size-base: 21px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: Verdana, "Segoe UI", Tahoma, Geneva, sans-serif;
+      font-size: var(--font-size-base);
+      letter-spacing: var(--letter-spacing);
+      word-spacing: var(--word-spacing);
+      line-height: var(--line-height);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Top Sticky Neurodivergent & Accessibility Control Bar */
+    .a11y-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--bg-bar);
+      border-bottom: 2px solid var(--border);
+      padding: 10px 18px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    }
+
+    .a11y-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .bar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bar-label {
+      font-size: 0.78em;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-right: 2px;
+    }
+
+    .pill-btn {
+      border: 2px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.82em;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .pill-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.25);
+      display: inline-block;
+    }
+
+    .timer-box {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85em;
+      font-weight: 700;
+    }
+
+    .timer-display {
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+      min-width: 52px;
+      text-align: center;
+    }
+
+    .mini-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-family: inherit;
+      font-size: 0.85em;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover {
+      border-color: var(--accent);
+    }
+
+    /* Main Layout */
+    .app-shell {
+      max-width: 1240px;
+      margin: 22px auto 60px;
+      padding: 0 18px;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Sidebar Roadmap & Confidence Engine */
+    .sidebar {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 76px;
+      transition: opacity 0.25s ease, filter 0.25s ease;
+    }
+
+    @media (max-width: 920px) {
+      .sidebar {
+        position: static;
+      }
+    }
+
+    body.focus-mode .sidebar {
+      opacity: 0.22;
+      filter: blur(1px);
+    }
+
+    body.focus-mode .sidebar:hover {
+      opacity: 0.95;
+      filter: none;
+    }
+
+    .brand-title {
+      margin: 0 0 4px;
+      font-size: 1.18em;
+      line-height: 1.3;
+      color: var(--accent);
+    }
+
+    .brand-sub {
+      margin: 0 0 16px;
+      font-size: 0.85em;
+      color: var(--text-muted);
+    }
+
+    .confidence-card {
+      background: var(--bg-subtle);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+
+    .confidence-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86em;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: var(--bg-card);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #1b6b52, #2ea37e);
+      transition: width 0.4s ease;
+    }
+
+    .badge-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .badge-item {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 8px;
+      font-size: 0.75em;
+      text-align: center;
+      opacity: 0.5;
+      transition: all 0.25s ease;
+    }
+
+    .badge-item.unlocked {
+      opacity: 1;
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      font-weight: 700;
+    }
+
+    .nav-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-page);
+      border: 2px solid var(--border);
+      color: var(--text-main);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-family: inherit;
+      font-size: 0.88em;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .nav-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .nav-status {
+      font-size: 0.85em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Main Content Cards */
+    .main-stage {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .module-panel {
+      display: none;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .module-panel.active {
+      display: flex;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      max-width: 78ch;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--bg-subtle);
+    }
+
+    .step-pill {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.78em;
+      text-transform: uppercase;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.3em;
+      line-height: 1.35;
+    }
+
+    /* TTS Controls */
+    .tts-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tts-btn {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1.5px solid var(--accent);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-family: inherit;
+      font-size: 0.82em;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tts-btn:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .tts-speed {
+      border: 1.5px solid var(--border);
+      background: var(--bg-page);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 5px 9px;
+      font-family: inherit;
+      font-size: 0.8em;
+      font-weight: 700;
+    }
+
+    /* Readable Chunks */
+    .chunk-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .chunk-list li {
+      background: var(--bg-subtle);
+      padding: 13px 16px;
+      border-radius: 12px;
+      border-left: 5px solid var(--accent);
+    }
+
+    .callout-box {
+      background: var(--warm-amber-bg);
+      border-left: 5px solid var(--warm-amber);
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin-top: 14px;
+    }
+
+    /* Interactive Simulators */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .sim-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .control-group {
+      background: var(--bg-subtle);
+      padding: 14px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+
+    .control-group label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 0.9em;
+      margin-bottom: 6px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      height: 8px;
+      cursor: pointer;
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95em;
+    }
+
+    .metric-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .metric-box {
+      background: var(--bg-subtle);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .metric-label {
+      font-size: 0.78em;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .metric-val {
+      font-size: 1.45em;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 4px;
+    }
+
+    .profit-bar-wrap {
+      margin-top: 14px;
+      background: var(--bg-subtle);
+      padding: 14px;
+      border-radius: 12px;
+    }
+
+    .stacked-bar {
+      height: 24px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      background: var(--border);
+      margin: 8px 0;
+    }
+
+    .bar-cogs {
+      background: #d97706;
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+
+    .bar-fixed {
+      background: #64748b;
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+
+    .bar-profit {
+      background: #1b6b52;
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+
+    /* Quiz & Action Buttons */
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .quiz-opt {
+      text-align: left;
+      background: var(--bg-subtle);
+      border: 2px solid var(--border);
+      color: var(--text-main);
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.95em;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .quiz-opt:hover {
+      border-color: var(--accent);
+    }
+
+    .quiz-opt.correct {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .quiz-opt.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .feedback-box {
+      margin-top: 12px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      display: none;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-box.ok {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 2px solid var(--accent);
+    }
+
+    .feedback-box.err {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 2px solid var(--danger);
+    }
+
+    .primary-btn {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 20px;
+      font-family: inherit;
+      font-size: 0.95em;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .primary-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    /* Flip Cards & Matching Game */
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .flip-card {
+      background: var(--bg-subtle);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      cursor: pointer;
+      min-height: 135px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .flip-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .flip-card.flipped {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .match-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 680px) {
+      .match-cols {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .match-item {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.9em;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+
+    .match-item.selected {
+      border-color: var(--warm-amber);
+      background: var(--warm-amber-bg);
+    }
+
+    .match-item.matched {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      cursor: default;
+    }
+
+    /* Concept Card & Certificate */
+    .blueprint-preview {
+      background: var(--bg-page);
+      border: 3px solid var(--accent);
+      border-radius: 16px;
+      padding: 22px;
+      margin-top: 14px;
+    }
+
+    .cert-box {
+      border: 4px double var(--accent);
+      background: var(--bg-page);
+      border-radius: 18px;
+      padding: 26px;
+      text-align: center;
+      margin-top: 16px;
+    }
+
+    .module-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media print {
+      .a11y-bar,
+      .sidebar,
+      .tts-controls,
+      .no-print {
+        display: none !important;
+      }
+      .app-shell {
+        display: block;
+      }
+      .card {
+        border: 1px solid #999;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Sticky Accessibility & Neurodivergent Control Bar -->
+  <header class="a11y-bar" role="region" aria-label="Reading and Focus Controls">
+    <div class="a11y-inner">
+      <div class="bar-group">
+        <span class="bar-label">Paper Tint:</span>
+        <button class="pill-btn active" data-theme="cream" onclick="setTheme('cream', this)">
+          <span class="swatch" style="background:#fdf8ee"></span> Warm Cream
+        </button>
+        <button class="pill-btn" data-theme="sage" onclick="setTheme('sage', this)">
+          <span class="swatch" style="background:#edf4ee"></span> Soft Sage
+        </button>
+        <button class="pill-btn" data-theme="blush" onclick="setTheme('blush', this)">
+          <span class="swatch" style="background:#f9eef0"></span> Soft Blush
+        </button>
+        <button class="pill-btn" data-theme="dark" onclick="setTheme('dark', this)">
+          <span class="swatch" style="background:#16191d"></span> Low-Glare Dark
+        </button>
+      </div>
+
+      <div class="bar-group">
+        <button class="pill-btn" id="btnWide" onclick="toggleBodyClass('wide-text', 'btnWide')">Wide Text</button>
+        <button class="pill-btn" id="btnLarge" onclick="toggleBodyClass('large-text', 'btnLarge')">A+ Font</button>
+        <button class="pill-btn" id="btnFocus" onclick="toggleBodyClass('focus-mode', 'btnFocus')">ADD Focus Mode</button>
+      </div>
+
+      <div class="bar-group">
+        <div class="timer-box" title="Gentle 10-minute learning sprint timer">
+          <span>Sprint:</span>
+          <span class="timer-display" id="timerDisplay">10:00</span>
+          <button class="mini-btn" id="timerStartBtn" onclick="toggleTimer()">Start</button>
+          <button class="mini-btn" onclick="resetTimer()">Breather</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <!-- Sidebar Roadmap & Confidence Engine -->
+    <aside class="sidebar">
+      <h1 class="brand-title">Kitchen to Degree</h1>
+      <p class="brand-sub">Bite-sized interactive food business &amp; degree prep built for your brain.</p>
+
+      <div class="confidence-card">
+        <div class="confidence-header">
+          <span>Confidence Meter</span>
+          <span id="progressPct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="badge-grid">
+          <div class="badge-item" id="badge-m1">🧮 Menu Math</div>
+          <div class="badge-item" id="badge-m2">💷 Cash Captain</div>
+          <div class="badge-item" id="badge-m3">📋 UK &amp; Jargon</div>
+          <div class="badge-item" id="badge-grad">🎓 Launch Ready</div>
+        </div>
+      </div>
+
+      <ul class="nav-list" id="navList">
+        <li>
+          <button class="nav-btn active" onclick="showModule(0)">
+            <span>1. Menu Math &amp; Profit</span>
+            <span class="nav-status" id="nav-status-0">Start</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" onclick="showModule(1)">
+            <span>2. Cash Flow vs. Profit</span>
+            <span class="nav-status" id="nav-status-1">Step 2</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" onclick="showModule(2)">
+            <span>3. Degree Jargon &amp; UK Setup</span>
+            <span class="nav-status" id="nav-status-2">Step 3</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" onclick="showModule(3)">
+            <span>4. £100 Launch Marketing</span>
+            <span class="nav-status" id="nav-status-3">Step 4</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" onclick="showModule(4)">
+            <span>5. Degree &amp; Concept Card</span>
+            <span class="nav-status" id="nav-status-4">Final</span>
+          </button>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- Main Module Stage -->
+    <main class="main-stage">
+
+      <!-- MODULE 1: MENU MATH & STREET FOOD PROFIT -->
+      <section class="module-panel active" id="mod-0">
+        <article class="card" id="card-m1-learn">
+          <div class="card-header">
+            <div>
+              <span class="step-pill">Module 1 of 5 • Learn</span>
+              <h2 class="card-title">Menu Math: Pricing Street Food Without Guesswork</h2>
+            </div>
+            <div class="tts-controls">
+              <button class="tts-btn" onclick="speakCard('card-m1-learn')">🔊 Listen to Card</button>
+              <button class="mini-btn" onclick="stopSpeech()">Stop</button>
+              <select class="tts-speed" aria-label="Reading speed" onchange="setSpeechRate(this.value)">
+                <option value="0.85">0.85x</option>
+                <option value="1" selected>1.0x</option>
+                <option value="1.15">1.15x</option>
+              </select>
+            </div>
+          </div>
+          <ul class="chunk-list">
+            <li><strong>Great food alone does not pay the bills — margin does.</strong> In both a university business degree and a real kitchen, knowing your numbers removes stress.</li>
+            <li><strong>Cost of Goods Sold (COGS):</strong> Everything inside one portion — meat or veg, sauce, wrap/box, napkin, and garnish. Aim to keep food cost around <strong>25% to 32%</strong> of your menu price.</li>
+            <li><strong>Gross Profit (GP):</strong> Selling Price minus Portion Cost. If a loaded flatbread sells for <strong>£9.00</strong> and ingredients cost <strong>£2.50</strong>, your Gross Profit is <strong>£6.50</strong> (72% GP margin).</li>
+            <li><strong>Break-Even Point:</strong> How many portions you must sell just to cover your daily stall pitch fee, gas, and prep wages before making £1 of personal profit.</li>
+          </ul>
+          <div class="callout-box">
+            <strong>Kitchen Rule of Thumb:</strong> Multiply your ingredient cost by <strong>3.5x to 4x</strong> as your starting menu price, then check local rivals.
+          </div>
+        </article>
+
+        <article class="card" id="card-m1-play">
+          <div class="card-header">
+            <div>
+              <span class="step-pill">Module 1 • Play</span>
+              <h2 class="card-title">Street Food Profit &amp; Break-Even Simulator</h2>
+            </div>
+            <div class="tts-controls">
+              <button class="tts-btn" onclick="speakCard('card-m1-play')">🔊 Listen to Card</button>
+              <button class="mini-btn" onclick="stopSpeech()">Stop</button>
+            </div>
+          </div>
+          <p>Slide the numbers below to test a real Saturday market pitch:</p>
+          <div class="sim-grid">
+            <div>
+              <div class="control-group">
+                <label>Menu Selling Price <span id="lblPrice">£9.50</span></label>
+                <input type="range" id="inPrice" min="4" max="18" step="0.5" value="9.5" oninput="calcMenuMath()" />
+              </div>
+              <div class="control-group">
+                <label>Ingredient + Packaging Cost <span id="lblCost">£2.60</span></label>
+                <input type="range" id="inCost" min="0.8" max="8" step="0.1" value="2.6" oninput="calcMenuMath()" />
+              </div>
+              <div class="control-group">
+                <label>Daily Pitch, Gas &amp; Staff Cost <span id="lblFixed">£180</span></label>
+                <input type="range" id="inFixed" min="50" max="500" step="10" value="180" oninput="calcMenuMath()" />
+              </div>
+              <div class="control-group">
+                <label>Portions Sold Today <span id="lblPortions">85</span></label>
+                <input type="range" id="inPortions" min="10" max="220" step="5" value="85" oninput="calcMenuMath()" />
+              </div>
+            </div>
+
+            <div>
+              <div class="metric-cards">
+                <div class="metric-box">
+                  <div class="metric-label">Gross Profit %</div>
+                  <div class="metric-val" id="outGpPct">73%</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-label">Break-Even Portions</div>
+                  <div class="metric-val" id="outBreakEven">27</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-label">Total Revenue</div>
+                  <div class="metric-val" id="outRev">£807.50</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-label">Net Day Profit</div>
+                  <div class="metric-val" id="outNet">£406.50</div>
+                </div>
+              </div>
+
+              <div class="profit-bar-wrap">
+                <div style="font-size:0.85em; font-weight:700;">Where every £1 of takings goes:</div>
+                <div class="stacked-bar">
+                  <div class="bar-cogs" id="barCogs" style="width:27%"></div>
+                  <div class="bar-fixed" id="barFixed" style="width:22%"></div>
+                  <div class="bar-profit" id="barProfit" style="width:51%"></div>
+                </div>
+                <div style="font-size:0.78em; color:var(--text-muted);">
+                  🟧 Ingredients &nbsp; ⬜ Pitch/Fixed Costs &nbsp; 🟩 Your Net Profit
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="card-m1-check">
+          <div class="card-header">
+            <div>
+              <span class="step-pill">Module 1 • Confidence Check</span>
+              <h2 class="card-title">Quick Check: Can You Spot the Break-Even Point?</h2>
+            </div>
+            <div class="tts-controls">
+              <button class="tts-btn" onclick="speakCard('card-m1-check')">🔊 Listen to Card</button>
+              <button class="mini-btn" onclick="stopSpeech()">Stop</button>
+            </div>
+          </div>
+          <p><strong>Scenario:</strong> Your taco costs <strong>£2.00</strong> to make and sells for <strong>£8.00</strong> (so you make <strong>£6.00</strong> gross profit per taco). Your market pitch costs <strong>£120</strong> for the day. How many tacos must you sell to break even?</p>
+          <div class="quiz-options">
+            <button class="quiz-opt" onclick="checkQuiz(0, false, this, 'Not quite — 15 tacos × £8 revenue is £120, but you still had to pay £30 for the ingredients!')">A) 15 tacos</button>
+            <button class="quiz-opt" onclick="checkQuiz(0, true, this, 'Spot on! £120 pitch ÷ £6 gross profit per taco = 20 tacos. Taco #21 is pure profit!')">B) 20 tacos</button>
+            <button class="quiz-opt" onclick="checkQuiz(0, false, this, 'Too high — you only divide your £120 pitch by the £6 profit per taco, not the £2 ingredient cost.')">C) 60 tacos</button>
+          </div>
+          <div class="feedback-box" id="fb-0"></div>
+        </article>
+
+        <div class="module-footer no-print">
+          <span></span>
+          <button class="primary-btn" onclick="showModule(1)">Next: Module 2 (Cash Flow) →</button>
+        </div>
+      </section>
+
+      <!-- MODULE 2: CASH FLOW VS PROFIT -->
+      <section class="module-panel" id="mod-1">
+        <article class="card" id="card-m2-learn">
+          <div class="card-header">
+            <div>
+              <span class="step-pill">Module 2 of 5 • Learn</span>
+              <h2 class="card-title">Cash Flow vs. Profit: Why Busy Kitchens Still Run Out of Cash</h2>
+            </div>
+            <div class="tts-controls">
+              <button class="tts-btn" onclick="speakCard('card-m2-learn')">🔊 Listen to Card</button>
+              <button class="mini-btn" onclick="stopSpeech()">Stop</button>
+            </div>
+          </div>
+          <ul class="chunk-list">
+            <li><strong>Profit is a score on paper. Cash flow is oxygen in your bank account today.</strong></li>
+            <li><strong>Timing matters:</strong> If you cater a corporate lunch on Friday worth £1,500, you made a profit on paper — but if they pay your invoice 30 days later, you still need cash this week for meat, veg, and fuel.</li>
+            <li><strong>Cash Buffer:</strong> Smart food founders keep a <strong>"Rainy Weekend Buffer"</strong> so one storm or broken display fridge never shuts them down.</li>
+          </ul>
+        </article>
+
+        <article class="card" id="card-m2-play">
+          <div class="card-header">
+            <div>
+              <span class="step-pill">Module 2 • Play</span>
+              <h2 class="card-title">4-Week Street Food Bank Balance Challenge</h2>
+            </div>
+            <div class="tts-controls">
+              <button class="tts-btn" onclick="speakCard('card-m2-play')">🔊 Listen to Card</button>
+              <button class="mini-btn" onclick="stopSpeech()">Stop</button>
+            </div>
+          </div>
+          <p>You start with <strong>£1,200</strong> in your business bank account. Make one smart decision each week to survive 4 weeks with strong cash reserves!</p>
+          <div class="metric-cards" style="margin-bottom:14px;">
+            <div class="metric-box">
+              <div class="metric-label">Current Week</div>
+              <div class="metric-val" id="cfWeek">Week 1 of 4</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Bank Balance</div>
+              <div class="metric-val" id="cfBank">£1,200</div>
+            </div>
+          </div>
+          <div id="cfScenarioBox" class="callout-box" style="margin-top:0;"></div>
+          <div id="cfChoices" class="quiz-options"></div>
+          <div class="feedback-box" id="cfLog"></div>
+          <button class="mini-btn" style="margin-top:10px;" onclick="resetCashFlow()">Restart 4-Week Game</button>
+        </article>
+
+        <article class="card" id="card-m2-check">
+          <div class="card-header">
+            <div>
+              <span class="step-pill">Module 2 • Confidence Check</span>
+              <h2 class="card-title">Quick Check: Paper Profit vs. Real Cash</h2>
+            </div>
+            <div class="tts-controls">
+              <button class="tts-btn" onclick="speakCard('card-m2-check')">🔊 Listen to Card</button>
+              <button class="mini-btn" onclick="stopSpeech()">Stop</button>
+            </div>
+          </div>
+          <p><strong>Question:</strong> Your small cafe shows a £2,000 profit for the month, yet your bank balance dropped by £400. Which explanation makes the most business sense?</p>
+          <div class="quiz-options">
+            <button class="quiz-opt" onclick="checkQuiz(1, false, this, 'If suppliers gave you extra time to pay, more cash would still be sitting in your bank account.')">A) Your suppliers gave you 60 extra days to pay.</button>
+            <button class="quiz-opt" onclick="checkQuiz(1, true, this, 'Yes! Paying cash upfront for stock or equipment reduces cash immediately even when monthly trading is profitable.')">B) You bought £2,400 of upfront stock and a new coffee grinder in cash.</button>
+            <button class="quiz-opt" onclick="checkQuiz(1, false, this, 'Higher customer tips increase your cash balance rather than lowering it.')">C) Customers left higher cash tips than expected.</button>
+          </div>
+          <div class="feedback-box" id="fb-1"></div>
+        </article>
+
+        <div class="module-footer no-print">
+          <button class="mini-btn" onclick="showModule(0)">← Previous</button>
+          <button class="primary-btn" onclick="showModule(2)">Next: Module 3 (Jargon &amp; UK Setup) →</button>
+        </div>
+      </section>
+
+      <!-- MODULE 3: DEGREE JARGON & UK FOOD SETUP -->
+      <section class="module-panel" id="mod-2">
+        <article class="card" id="card-m3-learn">
+          <div class="card-header">
+            <div>
+              <span class="step-pill">Module 3 of 5 • Learn</span>
+              <h2 class="card-title">Business Degree Jargon Translated Into Kitchen English</h2>
+            </div>
+            <div class="tts-controls">
+              <button class="tts-btn" onclick="speakCard('card-m3-learn')">🔊 Listen to Card</button>
+              <button class="mini-btn" onclick="stopSpeech()">Stop</button>
+            </div>
+          </div>
+          <p>Click any card below to flip between the <strong>University Term</strong> and its <strong>Kitchen Meaning</strong>:</p>
+          <div class="flip-grid" id="flipGrid"></div>
+        </article>
+
+        <article class="card" id="card-m3-play">
+          <div class="card-header">
+            <div>
+              <span class="step-pill">Module 3 • Play</span>
+              <h2 class="card-title">Click-to-Match: Jargon Buster Mini-Game</h2>
+            </div>
+            <div class="tts-controls">
+              <button class="tts-btn" onclick="speakCard('card-m3-play')">🔊 Listen to Card</button>
+              <button class="mini-btn" onclick="stopSpeech()">Stop</button>
+            </div>
+          </div>
+          <p>Click a <strong>Degree Term</strong> on the left, then click its <strong>Plain-English Meaning</strong> on the right:</p>
+          <div class="match-cols">
+            <div id="matchLeft"></div>
+            <div id="matchRight"></div>
+          </div>
+          <div class="feedback-box" id="matchFeedback"></div>
+        </article>
+
+        <article class="card" id="card-m3-check">
+          <div class="card-header">
+            <div>
+              <span class="step-pill">Module 3 • UK Setup &amp; Check</span>
+              <h2 class="card-title">UK Food Business Essentials &amp; Check</h2>
+            </div>
+            <div class="tts-controls">
+              <button class="tts-btn" onclick="speakCard('card-m3-check')">🔊 Listen to Card</button>
+              <button class="mini-btn" onclick="stopSpeech()">Stop</button>
+            </div>
+          </div>
+          <ul class="chunk-list">
+            <li><strong>28-Day Council Registration:</strong> In the UK, you must register your food business with your local council Environmental Health team at least <strong>28 days before trading</strong>. It is completely <strong>free</strong> and cannot be refused.</li>
+            <li><strong>Allergens &amp; Natasha's Law:</strong> You must track all <strong>14 major allergens</strong>. Any food packed on-site before a customer orders it (PPDS) needs a full ingredient label with allergens emphasised.</li>
+            <li><strong>Level 2 Food Hygiene &amp; Safer Food, Better Business (SFBB):</strong> Keep your free FSA SFBB diary daily for fridge temperatures, cleaning, and supplier checks.</li>
+          </ul>
+          <p style="margin-top:14px;"><strong>Quick Check:</strong> How many days before opening a UK street food stall or cafe must you register with your local council?</p>
+          <div class="quiz-options">
+            <button class="quiz-opt" onclick="checkQuiz(2, false, this, 'Too late! Registering on opening day breaks UK food law.')">A) On the morning you open</button>
+            <button class="quiz-opt" onclick="checkQuiz(2, true, this, 'Nailed it! At least 28 days before trading — and it is 100% free via your local council.')">B) At least 28 days before trading</button>
+            <button class="quiz-opt" onclick="checkQuiz(2, false, this, 'You do not have to wait 6 months — 28 days is the legal UK rule.')">C) 6 months before trading</button>
+          </div>
+          <div class="feedback-box" id="fb-2"></div>
+        </article>
+
+        <div class="module-footer no-print">
+          <button class="mini-btn" onclick="showModule(1)">← Previous</button>
+          <button class="primary-btn" onclick="showModule(3)">Next: Module 4 (Marketing) →</button>
+        </div>
+      </section>
+
+      <!-- MODULE 4: £100 LAUNCH MARKETING -->
+      <section class="module-panel" id="mod-3">
+        <article class="card" id="card-m4-learn">
+          <div class="card-header">
+            <div>
+              <span class="step-pill">Module 4 of 5 • Learn</span>
+              <h2 class="card-title">Attracting Hungry Customers on a Tight Budget</h2>
+            </div>
+            <div class="tts-controls">
+              <button class="tts-btn" onclick="speakCard('card-m4-learn')">🔊 Listen to Card</button>
+              <button class="mini-btn" onclick="stopSpeech()">Stop</button>
+            </div>
+          </div>
+          <ul class="chunk-list">
+            <li><strong>The 3-Second Stall Rule:</strong> Passers-by decide in 3 seconds if they trust your stall. One hero dish photo, clear big prices, and warm lighting beat a cluttered 20-item menu.</li>
+            <li><strong>Smell &amp; Sample Hook:</strong> Freshly toasted spices, caramelised onions, or bite-size free tasters turn hesitant walkers into paying buyers.</li>
+            <li><strong>Repeat Regulars Win:</strong> A simple <strong>"Buy 5 lunches, 6th free"</strong> stamp card costs pennies and brings local workers back every week.</li>
+          </ul>
+        </article>
+
+        <article class="card" id="card-m4-play">
+          <div class="card-header">
+            <div>
+              <span class="step-pill">Module 4 • Play</span>
+              <h2 class="card-title">£100 Launch Promo Scenario Builder</h2>
+            </div>
+            <div class="tts-controls">
+              <button class="tts-btn" onclick="speakCard('card-m4-play')">🔊 Listen to Card</button>
+              <button class="mini-btn" onclick="stopSpeech()">Stop</button>
+            </div>
+          </div>
+          <div class="control-group">
+            <label>1. Pick Your Street Food Concept:</label>
+            <select id="mktConcept" onchange="updateMarketingSim()">
+              <option value="bao">Steamed Loaded Bao Buns (City Lunch Market)</option>
+              <option value="flatbread">Wood-Fired Halloumi &amp; Lamb Flatbreads (Weekend Festival)</option>
+              <option value="smash">Artisan Double Smash Burgers (Evening Pop-Up)</option>
+            </select>
+          </div>
+          <p><strong>2. Spend your £100 launch budget</strong> (toggle tactics below — stay at or under £100):</p>
+          <div id="mktTactics" class="quiz-options"></div>
+          <div class="metric-cards" style="margin-top:14px;">
+            <div class="metric-box">
+              <div class="metric-label">Budget Used</div>
+              <div class="metric-val" id="mktSpent">£0 / £100</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Est. Extra Portions Sold</div>
+              <div class="metric-val" id="mktLift">+0</div>
+            </div>
+          </div>
+          <div class="callout-box" id="mktAdvice">Select up to £100 of tactics above to see your launch impact!</div>
+        </article>
+
+        <article class="card" id="card-m4-check">
+          <div class="card-header">
+            <div>
+              <span class="step-pill">Module 4 • Confidence Check</span>
+              <h2 class="card-title">Quick Check: Smart Street Food Marketing</h2>
+            </div>
+            <div class="tts-controls">
+              <button class="tts-btn" onclick="speakCard('card-m4-check')">🔊 Listen to Card</button>
+              <button class="mini-btn" onclick="stopSpeech()">Stop</button>
+            </div>
+          </div>
+          <p><strong>Question:</strong> Walkers keep pausing near your stall, squinting at your menu board, and walking away. What is the fastest fix?</p>
+          <div class="quiz-options">
+            <button class="quiz-opt" onclick="checkQuiz(3, false, this, 'Adding more dishes makes decision fatigue worse — especially when people are walking past!')">A) Add 12 extra dishes to your menu so there is something for everyone.</button>
+            <button class="quiz-opt" onclick="checkQuiz(3, true, this, 'Spot on! Highlighting 2–3 signature dishes in large, high-contrast lettering removes hesitation fast.')">B) Simplify the board to 3 signature dishes with bold prices and offer a warm sample.</button>
+            <button class="quiz-opt" onclick="checkQuiz(3, false, this, 'Paying for national TV or billboard ads wastes cash when you only need local footfall.')">C) Spend £500 on nationwide social media ads.</button>
+          </div>
+          <div class="feedback-box" id="fb-3"></div>
+        </article>
+
+        <div class="module-footer no-print">
+          <button class="mini-btn" onclick="showModule(2)">← Previous</button>
+          <button class="primary-btn" onclick="showModule(4)">Next: Module 5 (Degree &amp; Blueprint) →</button>
+        </div>
+      </section>
+
+      <!-- MODULE 5: BUSINESS DEGREE & LAUNCH BLUEPRINT -->
+      <section class="module-panel" id="mod-4">
+        <article class="card" id="card-m5-learn">
+          <div class="card-header">
+            <div>
+              <span class="step-pill">Module 5 of 5 • Degree Study Hack</span>
+              <h2 class="card-title">Neurodivergent 3-Step Method for Business Degree Case Studies</h2>
+            </div>
+            <div class="tts-controls">
+              <button class="tts-btn" onclick="speakCard('card-m5-learn')">🔊 Listen to Card</button>
+              <button class="mini-btn" onclick="stopSpeech()">Stop</button>
+            </div>
+          </div>
+          <ul class="chunk-list">
+            <li><strong>Step 1 — Highlight Only 2 Things:</strong> When given a long university case study, read the final question FIRST. Then highlight only (a) the main problem and (b) any money/customer numbers.</li>
+            <li><strong>Step 2 — Use the "Kitchen Lens":</strong> Imagine the company in the essay is your own cafe or food stall. Ask: <em>"Are they losing cash, losing customers, or pricing too low?"</em></li>
+            <li><strong>Step 3 — PEEL Paragraphs:</strong> Write short, punchy paragraphs using <strong>P</strong>oint, <strong>E</strong>vidence, <strong>E</strong>xplain, <strong>L</strong>ink. University markers love clear, structured answers over long waffle.</li>
+          </ul>
+        </article>
+
+        <article class="card" id="card-m5-play">
+          <div class="card-header">
+            <div>
+              <span class="step-pill">Module 5 • Play</span>
+              <h2 class="card-title">Build Your 1-Page Food Business Concept Card</h2>
+            </div>
+            <div class="tts-controls">
+              <button class="tts-btn" onclick="speakCard('card-m5-play')">🔊 Listen to Card</button>
+              <button class="mini-btn" onclick="stopSpeech()">Stop</button>
+            </div>
+          </div>
+          <div class="sim-grid no-print">
+            <div>
+              <div class="control-group">
+                <label>Your Name (for Certificate)</label>
+                <input type="text" id="bpOwner" placeholder="e.g. Sarah" oninput="updateBlueprint()" />
+              </div>
+              <div class="control-group">
+                <label>Food Business Name</label>
+                <input type="text" id="bpName" placeholder="e.g. Ember &amp; Spice Street Kitchen" oninput="updateBlueprint()" />
+              </div>
+              <div class="control-group">
+                <label>Signature Dish &amp; Price</label>
+                <input type="text" id="bpDish" placeholder="e.g. 12-Hour Pulled Beef Brioche — £9.50" oninput="updateBlueprint()" />
+              </div>
+            </div>
+            <div>
+              <div class="control-group">
+                <label>Target Hungry Customers</label>
+                <input type="text" id="bpTarget" placeholder="e.g. Weekend market crowds &amp; office lunch regulars" oninput="updateBlueprint()" />
+              </div>
+              <div class="control-group">
+                <label>My First Confidence Step This Month</label>
+                <input type="text" id="bpStep" placeholder="e.g. Cost out 3 recipes &amp; visit local council food page" oninput="updateBlueprint()" />
+              </div>
+            </div>
+          </div>
+
+          <div class="blueprint-preview" id="blueprintCard">
+            <span class="step-pill">1-Page Food Business Concept Card</span>
+            <h3 style="margin:6px 0;" id="prevName">Your Future Food Business</h3>
+            <p style="margin:4px 0;"><strong>Founder:</strong> <span id="prevOwner">Future Business Graduate</span></p>
+            <p style="margin:4px 0;"><strong>Signature Dish &amp; Price:</strong> <span id="prevDish">Your hero menu item</span></p>
+            <p style="margin:4px 0;"><strong>Target Customers:</strong> <span id="prevTarget">Your ideal regulars</span></p>
+            <p style="margin:4px 0;"><strong>First 30-Day Action:</strong> <span id="prevStep">Cost out recipes &amp; test with friends</span></p>
+          </div>
+
+          <div class="bar-group no-print" style="margin-top:14px;">
+            <button class="primary-btn" onclick="window.print()">🖨️ Print / Save Concept &amp; Certificate</button>
+            <button class="pill-btn" onclick="downloadBlueprintTxt()">⬇️ Download Concept (.txt)</button>
+          </div>
+        </article>
+
+        <article class="card" id="card-m5-check">
+          <div class="card-header">
+            <div>
+              <span class="step-pill">Module 5 • Final Confidence Check</span>
+              <h2 class="card-title">Final Check: Ready for University &amp; the Kitchen!</h2>
+            </div>
+            <div class="tts-controls">
+              <button class="tts-btn" onclick="speakCard('card-m5-check')">🔊 Listen to Card</button>
+              <button class="mini-btn" onclick="stopSpeech()">Stop</button>
+            </div>
+          </div>
+          <p><strong>Final Question:</strong> When tackling a long business degree case study, what should you read FIRST to keep your focus sharp?</p>
+          <div class="quiz-options">
+            <button class="quiz-opt" onclick="checkQuiz(4, true, this, 'Brilliant! Reading the final question first tells your brain exactly what clues to hunt for.')">A) The final assignment question so you know what to look for</button>
+            <button class="quiz-opt" onclick="checkQuiz(4, false, this, 'Copying whole pages takes huge energy without helping you answer the specific question.')">B) Copy every paragraph word-for-word into a notebook</button>
+            <button class="quiz-opt" onclick="checkQuiz(4, false, this, 'Skipping the numbers misses the easiest marks in business modules!')">C) Skip all financial tables and guess</button>
+          </div>
+          <div class="feedback-box" id="fb-4"></div>
+
+          <div class="cert-box">
+            <div style="font-size:0.85em; font-weight:700; text-transform:uppercase; color:var(--accent);">Certificate of Achievement</div>
+            <h2 style="margin:8px 0;">Kitchen to Degree: Food Business Launchpad</h2>
+            <p style="margin:6px 0;">Awarded to <strong id="certName">Future Food Founder</strong></p>
+            <p style="margin:6px 0; font-size:0.9em; color:var(--text-muted);">For mastering Menu Math, Cash Flow Control, UK Food Business Setup, Street Food Marketing &amp; Degree Study Strategy.</p>
+            <p style="margin:10px 0 0; font-size:0.85em;"><strong>Confidence Score:</strong> <span id="certScore">0%</span> • <span id="certDate"></span></p>
+          </div>
+        </article>
+
+        <div class="module-footer no-print">
+          <button class="mini-btn" onclick="showModule(3)">← Previous</button>
+          <button class="mini-btn" onclick="resetAllProgress()">Reset Progress</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // State & Persistence
+    const STORAGE_KEY = "kitchen_to_degree_v1";
+    let state = {
+      completed: [false, false, false, false, false],
+      theme: "cream",
+      owner: "",
+      bizName: "",
+      dish: "",
+      target: "",
+      step: ""
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = Object.assign(state, parsed);
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    // Accessibility & Theme Controls
+    function setTheme(theme, btn) {
+      document.body.classList.remove("theme-sage", "theme-blush", "theme-dark");
+      if (theme !== "cream") {
+        document.body.classList.add("theme-" + theme);
+      }
+      document.querySelectorAll("[data-theme]").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      state.theme = theme;
+      saveState();
+    }
+
+    function toggleBodyClass(cls, btnId) {
+      document.body.classList.toggle(cls);
+      const btn = document.getElementById(btnId);
+      if (btn) btn.classList.toggle("active");
+    }
+
+    // Read-Aloud TTS
+    let speechRate = 1.0;
+    function setSpeechRate(val) {
+      speechRate = parseFloat(val) || 1.0;
+    }
+
+    function stopSpeech() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function speakCard(cardId) {
+      if (!("speechSynthesis" in window)) {
+        alert("Your browser does not support built-in Read Aloud. Try opening this file in Microsoft Edge or Google Chrome.");
+        return;
+      }
+      stopSpeech();
+      const card = document.getElementById(cardId);
+      if (!card) return;
+      const clone = card.cloneNode(true);
+      clone.querySelectorAll(".tts-controls, select, input").forEach(el => el.remove());
+      const text = clone.innerText.replace(/\s+/g, " ").trim();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.rate = speechRate;
+      utter.lang = "en-GB";
+      window.speechSynthesis.speak(utter);
+    }
+
+    // 10-Minute Sprint Timer
+    let timerSeconds = 600;
+    let timerInterval = null;
+
+    function renderTimer() {
+      const m = Math.floor(timerSeconds / 60);
+      const s = timerSeconds % 60;
+      document.getElementById("timerDisplay").textContent =
+        String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById("timerStartBtn");
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = "Start";
+      } else {
+        btn.textContent = "Pause";
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            renderTimer();
+          } else {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            btn.textContent = "Done!";
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerSeconds = 600;
+      document.getElementById("timerStartBtn").textContent = "Start";
+      renderTimer();
+    }
+
+    // Navigation & Progress
+    function showModule(idx) {
+      stopSpeech();
+      document.querySelectorAll(".module-panel").forEach((p, i) => {
+        p.classList.toggle("active", i === idx);
+      });
+      document.querySelectorAll(".nav-btn").forEach((b, i) => {
+        b.classList.toggle("active", i === idx);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateConfidenceUI() {
+      const doneCount = state.completed.filter(Boolean).length;
+      const pct = Math.round((doneCount / 5) * 100);
+      document.getElementById("progressPct").textContent = pct + "%";
+      document.getElementById("progressFill").style.width = pct + "%";
+      document.getElementById("certScore").textContent = pct + "%";
+
+      state.completed.forEach((isDone, i) => {
+        const badge = document.getElementById("nav-status-" + i);
+        if (badge && isDone) badge.textContent = "✓ Done";
+      });
+
+      if (state.completed[0]) document.getElementById("badge-m1").classList.add("unlocked");
+      if (state.completed[1]) document.getElementById("badge-m2").classList.add("unlocked");
+      if (state.completed[2]) document.getElementById("badge-m3").classList.add("unlocked");
+      if (doneCount === 5) document.getElementById("badge-grad").classList.add("unlocked");
+    }
+
+    function checkQuiz(modIdx, isCorrect, btnEl, msg) {
+      const parent = btnEl.parentElement;
+      parent.querySelectorAll(".quiz-opt").forEach(b => b.classList.remove("correct", "wrong"));
+      const fb = document.getElementById("fb-" + modIdx);
+      fb.classList.add("show");
+      if (isCorrect) {
+        btnEl.classList.add("correct");
+        fb.className = "feedback-box show ok";
+        fb.textContent = "✓ " + msg;
+        state.completed[modIdx] = true;
+        saveState();
+        updateConfidenceUI();
+      } else {
+        btnEl.classList.add("wrong");
+        fb.className = "feedback-box show err";
+        fb.textContent = "✕ " + msg;
+      }
+    }
+
+    // Module 1 Simulator
+    function calcMenuMath() {
+      const price = parseFloat(document.getElementById("inPrice").value);
+      const cost = parseFloat(document.getElementById("inCost").value);
+      const fixed = parseFloat(document.getElementById("inFixed").value);
+      const portions = parseInt(document.getElementById("inPortions").value, 10);
+
+      document.getElementById("lblPrice").textContent = "£" + price.toFixed(2);
+      document.getElementById("lblCost").textContent = "£" + cost.toFixed(2);
+      document.getElementById("lblFixed").textContent = "£" + fixed.toFixed(0);
+      document.getElementById("lblPortions").textContent = portions;
+
+      const gpPerItem = Math.max(0.01, price - cost);
+      const gpPct = Math.round(((price - cost) / price) * 100);
+      const breakEven = price > cost ? Math.ceil(fixed / gpPerItem) : 999;
+      const rev = price * portions;
+      const totalCogs = cost * portions;
+      const net = rev - totalCogs - fixed;
+
+      document.getElementById("outGpPct").textContent = gpPct + "%";
+      document.getElementById("outBreakEven").textContent = price > cost ? breakEven : "N/A";
+      document.getElementById("outRev").textContent = "£" + rev.toFixed(2);
+      const netEl = document.getElementById("outNet");
+      netEl.textContent = (net < 0 ? "-£" : "£") + Math.abs(net).toFixed(2);
+      netEl.style.color = net >= 0 ? "var(--accent)" : "var(--danger)";
+
+      const cogsShare = Math.min(100, Math.round((totalCogs / rev) * 100));
+      const fixedShare = Math.min(100 - cogsShare, Math.round((fixed / rev) * 100));
+      const profitShare = Math.max(0, 100 - cogsShare - fixedShare);
+
+      document.getElementById("barCogs").style.width = cogsShare + "%";
+      document.getElementById("barFixed").style.width = fixedShare + "%";
+      document.getElementById("barProfit").style.width = profitShare + "%";
+    }
+
+    // Module 2 Cash Flow Game
+    const cfWeeks = [
+      {
+        text: "Week 1: A packaging supplier offers 30% off if you buy 3,000 branded boxes upfront for £650 cash. Or buy a small batch for £180.",
+        choices: [
+          { label: "Buy small batch (£180) and keep £470 cash safe in the bank", delta: +220, note: "Smart! Your weekend stall netted +£400 minus £180 stock = +£220 cash." },
+          { label: "Spend £650 upfront on 3,000 boxes", delta: -250, note: "Ouch — you saved on box unit cost, but your bank account dropped by £250 right before week 2!" }
+        ]
+      },
+      {
+        text: "Week 2: Heavy rain hits Saturday afternoon! Footfall drops, leaving £140 of fresh prep unsold.",
+        choices: [
+          { label: "Flash-sell hot meal boxes to local shop workers at 30% off", delta: +90, note: "Great recovery! Turning perishable food into cash kept you positive (+£90)." },
+          { label: "Pack up early and bin the unsold food", delta: -160, note: "Pitch fee + wasted stock cost you £160 in cash." }
+        ]
+      },
+      {
+        text: "Week 3: A local office wants 60 lunch wraps (£540) on Friday, paying on a 30-day invoice.",
+        choices: [
+          { label: "Ask for a 50% deposit upfront to cover ingredients & staff", delta: +310, note: "Pro move! Asking for a 50% deposit protected your cash flow (+£310)." },
+          { label: "Accept 30-day payment with zero deposit", delta: -140, note: "You made profit on paper, but paid £140 cash out of pocket today while waiting 30 days!" }
+        ]
+      },
+      {
+        text: "Week 4: Your prep fridge door seal splits (£190 repair). Good thing you protected your cash!",
+        choices: [
+          { label: "Pay £190 from your cash buffer & trade a strong Sunday market", delta: +280, note: "Finished strong! Because you protected cash flow, a £190 repair didn't stop trading." },
+          { label: "Put the repair on a high-interest credit card and skip Sunday", delta: -120, note: "Skipping Sunday cost you your best trading day of the week." }
+        ]
+      }
+    ];
+    let cfIdx = 0;
+    let cfBalance = 1200;
+
+    function renderCashFlow() {
+      document.getElementById("cfBank").textContent = "£" + cfBalance;
+      const box = document.getElementById("cfScenarioBox");
+      const choicesEl = document.getElementById("cfChoices");
+      choicesEl.innerHTML = "";
+
+      if (cfIdx >= cfWeeks.length) {
+        document.getElementById("cfWeek").textContent = "Complete!";
+        box.innerHTML = `<strong>4-Week Result:</strong> You finished with <strong>£${cfBalance}</strong> in the bank! Keeping cash liquid kept your kitchen stress-free.`;
+        return;
+      }
+
+      document.getElementById("cfWeek").textContent = `Week ${cfIdx + 1} of 4`;
+      box.textContent = cfWeeks[cfIdx].text;
+      cfWeeks[cfIdx].choices.forEach(c => {
+        const btn = document.createElement("button");
+        btn.className = "quiz-opt";
+        btn.textContent = c.label;
+        btn.onclick = () => {
+          cfBalance += c.delta;
+          const log = document.getElementById("cfLog");
+          log.className = "feedback-box show " + (c.delta >= 0 ? "ok" : "err");
+          log.textContent = c.note;
+          cfIdx++;
+          renderCashFlow();
+        };
+        choicesEl.appendChild(btn);
+      });
+    }
+
+    function resetCashFlow() {
+      cfIdx = 0;
+      cfBalance = 1200;
+      document.getElementById("cfLog").className = "feedback-box";
+      renderCashFlow();
+    }
+
+    // Module 3 Flip Cards & Matching
+    const jargonPairs = [
+      { term: "Gross Margin", kitchen: "Money left from a dish after paying for its ingredients & box." },
+      { term: "Working Capital", kitchen: "Everyday cash on hand to buy stock, gas & pay staff this week." },
+      { term: "Fixed Overheads", kitchen: "Bills you pay even if it rains — pitch rent, insurance, van tax." },
+      { term: "Value Proposition", kitchen: "Why hungry walkers pick your stall over the van next door." },
+      { term: "Sole Trader", kitchen: "Fastest UK setup — you & the business are one legal person." },
+      { term: "PPDS Allergen Rule", kitchen: "Natasha's Law: full ingredient label on food packed before ordering." }
+    ];
+
+    function initJargon() {
+      const grid = document.getElementById("flipGrid");
+      grid.innerHTML = "";
+      jargonPairs.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "flip-card";
+        div.innerHTML = `<strong>${item.term}</strong><span style="font-size:0.8em;color:var(--text-muted);margin-top:6px;">Tap to flip</span>`;
+        let flipped = false;
+        div.onclick = () => {
+          flipped = !flipped;
+          div.classList.toggle("flipped", flipped);
+          div.innerHTML = flipped
+            ? `<span>${item.kitchen}</span>`
+            : `<strong>${item.term}</strong><span style="font-size:0.8em;color:var(--text-muted);margin-top:6px;">Tap to flip</span>`;
+        };
+        grid.appendChild(div);
+      });
+
+      const left = document.getElementById("matchLeft");
+      const right = document.getElementById("matchRight");
+      left.innerHTML = "";
+      right.innerHTML = "";
+      const subset = jargonPairs.slice(0, 4);
+      const shuffled = [...subset].sort(() => Math.random() - 0.5);
+
+      let selectedTerm = null;
+      let matchedCount = 0;
+
+      subset.forEach(item => {
+        const b = document.createElement("button");
+        b.className = "match-item";
+        b.textContent = item.term;
+        b.onclick = () => {
+          if (b.classList.contains("matched")) return;
+          left.querySelectorAll(".match-item").forEach(x => x.classList.remove("selected"));
+          b.classList.add("selected");
+          selectedTerm = { term: item.term, btn: b };
+        };
+        left.appendChild(b);
+      });
+
+      shuffled.forEach(item => {
+        const b = document.createElement("button");
+        b.className = "match-item";
+        b.textContent = item.kitchen;
+        b.onclick = () => {
+          if (!selectedTerm || b.classList.contains("matched")) return;
+          const fb = document.getElementById("matchFeedback");
+          fb.classList.add("show");
+          if (selectedTerm.term === item.term) {
+            selectedTerm.btn.classList.remove("selected");
+            selectedTerm.btn.classList.add("matched");
+            b.classList.add("matched");
+            selectedTerm = null;
+            matchedCount++;
+            fb.className = "feedback-box show ok";
+            fb.textContent = matchedCount === 4
+              ? "🎉 All 4 matched! You speak both University Business and Kitchen fluently."
+              : "✓ Great match! Pick the next term.";
+          } else {
+            fb.className = "feedback-box show err";
+            fb.textContent = "Not quite — match that definition with its exact business term.";
+          }
+        };
+        right.appendChild(b);
+      });
+    }
+
+    // Module 4 Marketing Builder
+    const tacticsList = [
+      { id: "t1", name: "Warm Bite-Size Taster Trays (£20)", cost: 20, lift: 28, tip: "Hot free tasters convert hesitant walkers fast!" },
+      { id: "t2", name: "Bold A-Board + Warm Festoon Lights (£35)", cost: 35, lift: 32, tip: "Clear 3-dish signage + warm light stops passers-by in 3 seconds." },
+      { id: "t3", name: "500 Loyalty Stamp Cards (£15)", cost: 15, lift: 24, tip: "Turns first-time buyers into weekly regulars." },
+      { id: "t4", name: "Local Foodie Reel Boost (£30)", cost: 30, lift: 25, tip: "Hyper-local 2-mile radius video brings weekend foodies." },
+      { id: "t5", name: "Generic Glossy Flyers (£40)", cost: 40, lift: 8, tip: "Paper flyers often hit the bin compared to tasters & signage." }
+    ];
+    let selectedTactics = new Set();
+
+    function initMarketing() {
+      const wrap = document.getElementById("mktTactics");
+      wrap.innerHTML = "";
+      tacticsList.forEach(t => {
+        const btn = document.createElement("button");
+        btn.className = "quiz-opt";
+        btn.id = "btn-" + t.id;
+        btn.textContent = `+ ${t.name}`;
+        btn.onclick = () => {
+          if (selectedTactics.has(t.id)) {
+            selectedTactics.delete(t.id);
+            btn.classList.remove("correct");
+          } else {
+            selectedTactics.add(t.id);
+            btn.classList.add("correct");
+          }
+          updateMarketingSim();
+        };
+        wrap.appendChild(btn);
+      });
+    }
+
+    function updateMarketingSim() {
+      let spent = 0;
+      let lift = 0;
+      let notes = [];
+      tacticsList.forEach(t => {
+        if (selectedTactics.has(t.id)) {
+          spent += t.cost;
+          lift += t.lift;
+          notes.push(t.tip);
+        }
+      });
+      const spentEl = document.getElementById("mktSpent");
+      spentEl.textContent = `£${spent} / £100`;
+      spentEl.style.color = spent > 100 ? "var(--danger)" : "var(--accent)";
+      document.getElementById("mktLift").textContent = "+" + lift + " portions";
+
+      const advice = document.getElementById("mktAdvice");
+      if (spent > 100) {
+        advice.textContent = "⚠️ Over £100 budget! Unselect one item to stay lean and profitable.";
+      } else if (notes.length === 0) {
+        advice.textContent = "Select up to £100 of tactics above to see your launch impact!";
+      } else {
+        advice.textContent = "Launch Mix Insight: " + notes.join(" ");
+      }
+    }
+
+    // Module 5 Live Concept Blueprint & Certificate
+    function updateBlueprint() {
+      state.owner = document.getElementById("bpOwner").value;
+      state.bizName = document.getElementById("bpName").value;
+      state.dish = document.getElementById("bpDish").value;
+      state.target = document.getElementById("bpTarget").value;
+      state.step = document.getElementById("bpStep").value;
+      saveState();
+
+      document.getElementById("prevOwner").textContent = state.owner || "Future Business Graduate";
+      document.getElementById("certName").textContent = state.owner || "Future Food Founder";
+      document.getElementById("prevName").textContent = state.bizName || "Your Future Food Business";
+      document.getElementById("prevDish").textContent = state.dish || "Your hero menu item";
+      document.getElementById("prevTarget").textContent = state.target || "Your ideal regulars";
+      document.getElementById("prevStep").textContent = state.step || "Cost out recipes & test with friends";
+    }
+
+    function downloadBlueprintTxt() {
+      const content = [
+        "KITCHEN TO DEGREE: 1-PAGE FOOD BUSINESS CONCEPT CARD",
+        "===================================================",
+        "Founder: " + (state.owner || "Future Business Graduate"),
+        "Business Name: " + (state.bizName || "My Food Business"),
+        "Signature Dish & Price: " + (state.dish || "TBD"),
+        "Target Customers: " + (state.target || "TBD"),
+        "First 30-Day Confidence Action: " + (state.step || "TBD"),
+        "Confidence Score: " + document.getElementById("progressPct").textContent
+      ].join("\n");
+
+      const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "food-business-concept-card.txt";
+      a.click();
+    }
+
+    function resetAllProgress() {
+      if (!confirm("Reset your Confidence Meter and badges?")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      location.reload();
+    }
+
+    // Boot
+    loadState();
+    if (state.theme && state.theme !== "cream") {
+      const btn = document.querySelector(`[data-theme="${state.theme}"]`);
+      setTheme(state.theme, btn);
+    }
+    document.getElementById("bpOwner").value = state.owner || "";
+    document.getElementById("bpName").value = state.bizName || "";
+    document.getElementById("bpDish").value = state.dish || "";
+    document.getElementById("bpTarget").value = state.target || "";
+    document.getElementById("bpStep").value = state.step || "";
+    document.getElementById("certDate").textContent = new Date().toLocaleDateString("en-GB", {
+      day: "numeric", month: "long", year: "numeric"
+    });
+
+    calcMenuMath();
+    renderCashFlow();
+    initJargon();
+    initMarketing();
+    updateBlueprint();
+    updateConfidenceUI();
+    renderTimer();
+  </script>
+</body>
+</html>
