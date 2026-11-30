@@ -56,7 +56,7 @@ kitchen_to_degree/
 ### Run Locally on Any PC or Mac
 1. Clone or download this repository:
    ```bash
-   git clone https://github.com/<your-username>/kitchen_to_degree.git
+   git clone https://github.com/TMcLaugh86/kitchen_to_degree.git
    ```
 2. Open `kitchen-to-degree-launchpad.html` in any modern web browser (**Google Chrome**, **Microsoft Edge**, **Firefox**, or **Safari**).
    - *Tip:* Microsoft Edge and Google Chrome provide the best built-in `en-GB` voices for the **Listen to Card** feature.
