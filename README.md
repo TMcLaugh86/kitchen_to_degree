@@ -1,4 +1,5 @@
-Kitchen to Degree: Food Business Launchpad
+Kitchen to Degree: 
+Food Business Launchpad
 An interactive, offline-ready single-page learning application designed for adult learners with ADD and dyslexia who are preparing to study a business degree and launch a UK street food stall or small restaurant.
 Built as a self-contained HTML/CSS/JavaScript application (kitchen-to-degree-launchpad.html) with zero external dependencies, it runs directly in any modern web browser from a local PC or GitHub Pages—no server, installation, or internet connection required.
 
